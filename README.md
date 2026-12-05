@@ -1,29 +1,40 @@
-# Welcome to your Lovable project
+# BHAVINASH® — Portfolio
 
-This project was built with [Lovable](https://lovable.dev).
+Personal portfolio of **Bhavinash Vemuluri** — Grade 11 student, developer, designer, and builder based in Hyderabad, India.
 
-## Build with Lovable
+## Overview
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+- **Home (`/`)**: Interactive digital ID card, manifesto, scroll-driven project chapters, discipline marquee, and journal highlights.
+- **Work (`/work`, `/work/$slug`)**: Software, game development, and Figma UI/UX design explorations including HostelX, CareerPilotX, Nimbus OS, CubeX, PCIS, Invitelyx, and more.
+- **Journal (`/journal`, `/journal/$slug`)**: Notes on technology, learning, hackathons, and creative interests.
+- **About (`/about`)**: Background, learning journey, interests, and contact links.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+## Tech Stack
 
-## Development
+- [TanStack Start](https://tanstack.com/start) & [TanStack Router](https://tanstack.com/router)
+- [React 19](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [Framer Motion](https://www.framer.com/motion/) & [Lenis](https://lenis.darkroom.engineering/)
+- [Vitest](https://vitest.dev/) for unit & routing tests
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local Development
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+git clone https://github.com/bhavinash64-cpu/Portfolio.git
+cd Portfolio
+npm install
 npm run dev
 ```
 
-## Built with
+### Available Scripts
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+- `npm run dev` — Start the development server
+- `npm run build` — Build for production
+- `npm run preview` — Preview the production build
+- `npm test` — Run tests with Vitest
+- `npm run lint` — Run ESLint
+
+## Links
+
+- GitHub: [github.com/bhavinash64-cpu](https://github.com/bhavinash64-cpu)
+- LinkedIn: [linkedin.com/in/bhavinash-vemuluri-a37536287](https://www.linkedin.com/in/bhavinash-vemuluri-a37536287)
