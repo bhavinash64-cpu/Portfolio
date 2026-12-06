@@ -1,19 +1,28 @@
 import monolith from "@/assets/hero-monolith.jpg";
-import careerScreenshot from '@/assets/careerpilotx-live.png.asset.json';
+import hostelxThumb from "@/assets/thumbnails/hostelx.webp";
+import careerpilotxThumb from "@/assets/thumbnails/careerpilotx.webp";
+import nimbusThumb from "@/assets/thumbnails/nimbus-os.webp";
+import cubexThumb from "@/assets/thumbnails/cubex.webp";
+import invitelyxThumb from "@/assets/thumbnails/invitelyx.webp";
+import mascotBoardImg from "@/assets/thumbnails/mascot-board.webp";
 export const images = { monolith };
+export const mascotBoard = {
+  url: mascotBoardImg,
+  alt: "Refined Blue Robot Design Board showing structure, expressions, color variations and design DNA for Bhavinash's B mascot",
+};
 export const linkedin = "https://www.linkedin.com/in/bhavinash-vemuluri-a37536287";
 export const github = 'https://github.com/bhavinash64-cpu';
-export type Project = { slug: string; title: string; discipline: "Software" | "Games" | "Figma"; summary: string; mark: string; visual: string; body: string[]; repository?: string; website?: string; screenshot?: {url:string;alt:string} };
+export type Project = { slug: string; title: string; discipline: "Software" | "Games" | "Figma"; summary: string; mark: string; visual: string; body: string[]; repository?: string; website?: string; thumbnail?: { url: string; alt: string }; screenshot?: {url:string;alt:string} };
 export const projects: Project[] = [
-  { slug: "hostelx", title: "HostelX", discipline: "Software", mark: "HX", visual: "hostel", summary: "A student hostel and accommodation management platform.", body: [] },
-  { slug: "careerpilotx", title: "CareerPilotX", discipline: "Software", mark: "CP", visual: "career", summary: "An AI-powered career assistant and resume platform.", repository: 'https://github.com/bhavinash64-cpu/CareerPilotX', website: 'https://career-pilot-x.vercel.app', screenshot: {url:careerScreenshot.url,alt:'CareerPilotX public homepage with career-learning, interview and resume navigation'}, body: ['The public repository contains a JavaScript, HTML and CSS career platform. Its documentation describes tools for resume building, skill-gap analysis, cover letters and career guidance.', 'The linked public website presents a placement-preparation experience, with learning, interview practice, resume analysis and a 3D tour. The screenshot shows the public homepage; it does not establish that every connected service is operational.'] },
-  { slug: "nimbus-os", title: "Nimbus OS / Cloud OS", discipline: "Software", mark: "N", visual: "nimbus", summary: "An AI-native cloud operating system and workspace concept.", body: [] },
-  { slug: "cubex", title: "CubeX", discipline: "Games", mark: "CX", visual: "cube", summary: "A cube puzzle and algorithm-based game project.", body: [] },
+  { slug: "hostelx", title: "HostelX", discipline: "Software", mark: "HX", visual: "hostel", summary: "A student hostel and accommodation management platform.", thumbnail: { url: hostelxThumb, alt: "HostelX — The Complete Hostel Management System thumbnail" }, body: [] },
+  { slug: "careerpilotx", title: "CareerPilotX", discipline: "Software", mark: "CP", visual: "career", summary: "An AI-powered career assistant and resume platform.", repository: 'https://github.com/bhavinash64-cpu/CareerPilotX', website: 'https://career-pilot-x.vercel.app', thumbnail: { url: careerpilotxThumb, alt: "CareerPilotX — Your AI Career Assistant thumbnail" }, body: ['The public repository contains a JavaScript, HTML and CSS career platform. Its documentation describes tools for resume building, skill-gap analysis, cover letters and career guidance.', 'The linked public website presents a placement-preparation experience, with learning, interview practice, resume analysis and a 3D tour.'] },
+  { slug: "nimbus-os", title: "Nimbus OS / Cloud OS", discipline: "Software", mark: "N", visual: "nimbus", summary: "An AI-native cloud operating system and workspace concept.", thumbnail: { url: nimbusThumb, alt: "Nimbus OS — Your AI-Native Cloud OS thumbnail" }, body: [] },
+  { slug: "cubex", title: "CubeX", discipline: "Games", mark: "CX", visual: "cube", summary: "A cube puzzle and algorithm-based game project.", thumbnail: { url: cubexThumb, alt: "CubeX — The Ultimate Cube Learning Platform thumbnail" }, body: [] },
   { slug: "3d-game-development", title: "3D Game Development", discipline: "Games", mark: "3D", visual: "dimension", summary: "Experiments and projects involving 3D game development.", body: [] },
   { slug: "horror-game", title: "Horror Game", discipline: "Games", mark: "HG", visual: "horror", summary: "A horror-themed game development project.", body: [] },
   { slug: "other-game-projects", title: "Other Game Projects", discipline: "Games", mark: "GP", visual: "games", summary: "Other personal game-development work.", body: [] },
   { slug: "pcis", title: "Police Communication Inventory System", discipline: "Software", mark: "PCIS", visual: "pcis", summary: "A police communication and inventory management project.", body: [] },
-  { slug: "invitelyx", title: "Invitelyx", discipline: "Software", mark: "IX", visual: "invite", summary: "A digital wedding invitation project.", body: [] },
+  { slug: "invitelyx", title: "Invitelyx", discipline: "Software", mark: "IX", visual: "invite", summary: "A digital wedding invitation project.", thumbnail: { url: invitelyxThumb, alt: "InvitelyX — Create Beautiful Digital Invitations thumbnail" }, body: [] },
   { slug: "stranger-things", title: "Stranger Things", discipline: "Figma", mark: "ST", visual: "stranger", summary: "A personal Figma UI/UX design exploration, not an official franchise product.", body: [] },
   { slug: "transformers", title: "Transformers", discipline: "Figma", mark: "TF", visual: "transformers", summary: "A personal Figma UI/UX design exploration, not an official franchise product.", body: [] },
   { slug: "harry-potter", title: "Harry Potter", discipline: "Figma", mark: "HP", visual: "potter", summary: "A personal Figma UI/UX design exploration, not an official franchise product.", body: [] },
