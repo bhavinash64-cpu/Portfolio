@@ -128,9 +128,10 @@ html.lenis { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !import
 .site-header.is-scrolled { background: color-mix(in oklab, var(--background) 88%, transparent); backdrop-filter: blur(18px); border-color: var(--border); }
 .custom-cursor { display: none; }
 @media (hover:hover) and (pointer:fine) { .custom-cursor { display: block; } }
-.digital-id { border-radius: 6px; box-shadow: var(--shadow-id); }
+.digital-id { border-radius: 10px; box-shadow: var(--shadow-id); }
 .id-perspective, .project-depth { perspective: 1000px; }
 .digital-id { transform-style: preserve-3d; }
+.hero-aura { background: radial-gradient(60% 55% at 50% 42%, oklch(0.5327 0.2414 264.89 / 0.09), transparent 72%), radial-gradient(35% 35% at 80% 25%, oklch(0.7639 0.0849 63.62 / 0.08), transparent 70%); }
 .art-echo { font-size: 200px; line-height: 1; opacity: .09; -webkit-text-stroke: 1px currentColor; color: transparent; }
 .footer-word { font-size: 80px; overflow-wrap: anywhere; }
 .hero-name { font-size: 60px; }
