@@ -5,14 +5,11 @@ import {
   AnimatedRule,
   Eyebrow,
   Magnetic,
-  ParallaxBlock,
   RevealBlock,
   ScrubText,
   SplitText,
-  easeOut,
-  usePointerDepth,
 } from "@/components/motion";
-import { linkedin, mascotBoard, portfolioMeta } from "@/lib/content";
+import { linkedin, portfolioMeta } from "@/lib/content";
 import { DigitalId } from "@/components/digital-id";
 
 export const Route = createFileRoute("/about")({
@@ -47,49 +44,6 @@ const steps = [
     d: "Football, piano and art. Interests that sit alongside my work in technology and design.",
   },
 ];
-function MascotShowcase() {
-  const reduce = useReducedMotion();
-  const depth = usePointerDepth(4);
-  return (
-    <section className="px-5 py-20 md:px-10">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <Eyebrow>Visual identity / Mascot study</Eyebrow>
-          <SplitText text="Design DNA." className="mt-4 font-display text-5xl md:text-7xl" />
-        </div>
-        <p className="max-w-md text-sm text-muted-foreground">
-          Companion robot character sheet exploring structure, expressions and variations across my
-          project thumbnails.
-        </p>
-      </div>
-      <ParallaxBlock strength={18}>
-        <div
-          className="id-perspective"
-          onPointerMove={depth.onPointerMove}
-          onPointerLeave={depth.onPointerLeave}
-        >
-          <motion.div
-            style={{ rotateX: depth.rotateX, rotateY: depth.rotateY }}
-            whileHover={reduce ? {} : { scale: 1.01 }}
-            transition={{ duration: 0.35, ease: easeOut }}
-            className="overflow-hidden rounded-xl border border-border/80 bg-card shadow-lg"
-          >
-            <img
-              src={mascotBoard.url}
-              alt={mascotBoard.alt}
-              width={1280}
-              height={853}
-              loading="lazy"
-              decoding="async"
-              className="h-auto w-full object-cover"
-            />
-          </motion.div>
-        </div>
-      </ParallaxBlock>
-    </section>
-  );
-}
-
 function Studio() {
   return (
     <div>
@@ -118,7 +72,6 @@ function Studio() {
         />
       </section>
       <Process />
-      <MascotShowcase />
       <section className="px-5 py-24 md:px-10">
         <Eyebrow>Learning & participation</Eyebrow>
         <SplitText text="Always learning." className="mt-5 font-display text-6xl md:text-8xl" />
