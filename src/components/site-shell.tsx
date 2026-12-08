@@ -124,7 +124,6 @@ const nav = [
   { to: "/work", label: "Work" },
   { to: "/journal", label: "Journal" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Let's Talk" },
 ] as const;
 
 function Monogram() {
@@ -435,16 +434,22 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          <div
-            className="hidden h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-card/85 shadow-2xs lg:inline-flex"
-            title="Hyderabad, India — Open to ideas"
-            aria-hidden
-          >
-            <span className="relative flex h-2 w-2 items-center justify-center">
-              <span className="animate-pulse-ring absolute inset-0 rounded-full bg-primary" />
-              <span className="relative h-1.5 w-1.5 rounded-full bg-foreground" />
-            </span>
-          </div>
+          <Magnetic>
+            <Link
+              to="/contact"
+              aria-current={active === "Let's Talk" ? "page" : undefined}
+              className={`group hidden items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] lg:inline-flex ${
+                active === "Let's Talk"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "bg-foreground text-background hover:bg-primary hover:text-primary-foreground"
+              }`}
+            >
+              <span>Let's Talk</span>
+              <span className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                ↗
+              </span>
+            </Link>
+          </Magnetic>
 
           <Button
             ref={toggle}
@@ -502,6 +507,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   </div>
                 ))}
               </nav>
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className={`mt-10 text-lg transition-colors ${active === "Let's Talk" ? "font-medium text-primary" : ""}`}
+              >
+                Let's Talk ↗
+              </Link>
             </motion.div>
           )}
         </AnimatePresence>
