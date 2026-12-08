@@ -435,34 +435,16 @@ export function SiteShell({ children }: { children: ReactNode }) {
             ))}
           </nav>
 
-          <Magnetic>
-            <Link
-              to="/contact"
-              aria-label="Let's Talk"
-              className={`group hidden items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-wider transition-all duration-150 active:scale-[0.97] lg:inline-flex ${
-                active === "Let's Talk"
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border/80 bg-card/80 text-foreground hover:border-primary/60 hover:text-primary"
-              }`}
-            >
-              <span className="relative flex h-2 w-2 items-center justify-center" aria-hidden>
-                <span
-                  className={`animate-pulse-ring absolute inset-0 rounded-full ${
-                    active === "Let's Talk" ? "bg-white" : "bg-primary"
-                  }`}
-                />
-                <span
-                  className={`relative h-1.5 w-1.5 rounded-full ${
-                    active === "Let's Talk" ? "bg-white" : "bg-primary"
-                  }`}
-                />
-              </span>
-              <span>Let's Talk</span>
-              <span className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
-                ↗
-              </span>
-            </Link>
-          </Magnetic>
+          <div
+            className="hidden h-9 w-9 items-center justify-center rounded-full border border-border/80 bg-card/85 shadow-2xs lg:inline-flex"
+            title="Hyderabad, India — Open to ideas"
+            aria-hidden
+          >
+            <span className="relative flex h-2 w-2 items-center justify-center">
+              <span className="animate-pulse-ring absolute inset-0 rounded-full bg-primary" />
+              <span className="relative h-1.5 w-1.5 rounded-full bg-foreground" />
+            </span>
+          </div>
 
           <Button
             ref={toggle}
