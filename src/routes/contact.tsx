@@ -32,7 +32,7 @@ export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: portfolioMeta(
       "Let's Talk",
-      "The Connection Lab — reach Bhavinash to collaborate on AI, software, UI/UX design or 3D game ideas.",
+      "Let's Talk — reach Bhavinash to collaborate on AI, software, UI/UX design or 3D game ideas.",
     ),
   }),
   component: ContactLab,
@@ -143,9 +143,9 @@ function ContactLab() {
 
   return (
     <div className="pt-36 md:pt-40">
-      {/* 01 — HERO CONNECTION LAB */}
+      {/* 01 — LET'S TALK HERO */}
       <section
-        data-rail-label="Lab"
+        data-rail-label="Let's Talk"
         className="relative overflow-hidden px-5 pb-16 md:px-10 md:pb-24"
       >
         <div aria-hidden className="hero-aura pointer-events-none absolute inset-0 opacity-70" />
@@ -157,7 +157,7 @@ function ContactLab() {
                 <span className="animate-pulse-ring absolute inset-0 rounded-full bg-primary" />
                 <span className="relative h-1.5 w-1.5 rounded-full bg-primary" />
               </span>
-              <span>The Connection Lab</span>
+              <span>Let's Talk</span>
             </div>
 
             <h1 className="mt-7 font-display text-6xl leading-[0.9] tracking-tight md:text-8xl xl:text-[5.75rem]">
@@ -205,7 +205,7 @@ function ContactLab() {
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background transition-colors group-hover:border-primary group-hover:text-primary">
                     <Play className="h-2.5 w-2.5 translate-x-[0.5px]" />
                   </span>
-                  <span>{showWorkflow ? "Hide lab flow" : "See how it works"}</span>
+                  <span>{showWorkflow ? "Hide workflow" : "See how it works"}</span>
                 </button>
               </div>
             </RevealBlock>
@@ -424,7 +424,7 @@ function ContactLab() {
             className="overflow-hidden border-y border-border bg-card/50 px-5 md:px-10"
           >
             <div className="mx-auto max-w-7xl py-16">
-              <Eyebrow className="text-primary">Lab workflow</Eyebrow>
+              <Eyebrow className="text-primary">Collaboration workflow</Eyebrow>
               <h2 className="mt-3 font-display text-4xl md:text-5xl">How a conversation starts.</h2>
               <div className="mt-10 grid gap-6 md:grid-cols-3">
                 {workflowSteps.map((step) => (

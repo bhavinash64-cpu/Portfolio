@@ -438,7 +438,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <Magnetic>
             <Link
               to="/contact"
-              aria-label="Open The Connection Lab"
+              aria-label="Let's Talk"
               className={`group hidden items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-wider transition-all duration-150 active:scale-[0.97] lg:inline-flex ${
                 active === "Let's Talk"
                   ? "border-primary bg-primary text-primary-foreground"
@@ -457,7 +457,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   }`}
                 />
               </span>
-              <span>Connection Lab</span>
+              <span>Let's Talk</span>
               <span className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                 ↗
               </span>
