@@ -31,6 +31,7 @@ export function DigitalId() {
         animate={{ y: 0, rotate: reduced ? 0 : -4, opacity: 1 }}
         transition={{ duration: reduced ? 0 : 0.72, delay: reduced ? 0 : 0.14, ease: easeOut }}
         className="relative w-[285px] max-w-[90%] cursor-grab touch-none active:cursor-grabbing"
+        data-cursor="Drag"
         data-testid="digital-id"
       >
         <motion.div

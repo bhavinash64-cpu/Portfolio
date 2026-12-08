@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as StrangerThingsRouteImport } from './routes/stranger-things'
 import { Route as StudioRouteImport } from './routes/studio'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
@@ -29,9 +31,19 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalRoute = JournalRouteImport.update({
   id: '/journal',
   path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StrangerThingsRoute = StrangerThingsRouteImport.update({
+  id: '/stranger-things',
+  path: '/stranger-things',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioRoute = StudioRouteImport.update({
@@ -68,7 +80,9 @@ const WorkSlugRoute = WorkSlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/journal': typeof JournalRouteWithChildren
+  '/stranger-things': typeof StrangerThingsRoute
   '/studio': typeof StudioRoute
   '/work': typeof WorkRouteWithChildren
   '/journal/$slug': typeof JournalSlugRoute
@@ -79,6 +93,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/stranger-things': typeof StrangerThingsRoute
   '/studio': typeof StudioRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/work/$slug': typeof WorkSlugRoute
@@ -89,7 +105,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
   '/journal': typeof JournalRouteWithChildren
+  '/stranger-things': typeof StrangerThingsRoute
   '/studio': typeof StudioRoute
   '/work': typeof WorkRouteWithChildren
   '/journal/$slug': typeof JournalSlugRoute
@@ -102,7 +120,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/contact'
     | '/journal'
+    | '/stranger-things'
     | '/studio'
     | '/work'
     | '/journal/$slug'
@@ -113,6 +133,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/contact'
+    | '/stranger-things'
     | '/studio'
     | '/journal/$slug'
     | '/work/$slug'
@@ -122,7 +144,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/contact'
     | '/journal'
+    | '/stranger-things'
     | '/studio'
     | '/work'
     | '/journal/$slug'
@@ -134,7 +158,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
   JournalRoute: typeof JournalRouteWithChildren
+  StrangerThingsRoute: typeof StrangerThingsRoute
   StudioRoute: typeof StudioRoute
   WorkRoute: typeof WorkRouteWithChildren
 }
@@ -155,11 +181,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal': {
       id: '/journal'
       path: '/journal'
       fullPath: '/journal'
       preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stranger-things': {
+      id: '/stranger-things'
+      path: '/stranger-things'
+      fullPath: '/stranger-things'
+      preLoaderRoute: typeof StrangerThingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio': {
@@ -235,7 +275,9 @@ const WorkRouteWithChildren = WorkRoute._addFileChildren(WorkRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
   JournalRoute: JournalRouteWithChildren,
+  StrangerThingsRoute: StrangerThingsRoute,
   StudioRoute: StudioRoute,
   WorkRoute: WorkRouteWithChildren,
 }
