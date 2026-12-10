@@ -124,7 +124,6 @@ const nav = [
   { to: "/work", label: "Work" },
   { to: "/journal", label: "Journal" },
   { to: "/about", label: "About" },
-  { to: "/contact", label: "Let's Talk" },
 ] as const;
 
 function Monogram() {
@@ -438,26 +437,14 @@ export function SiteShell({ children }: { children: ReactNode }) {
           <Magnetic>
             <Link
               to="/contact"
-              aria-label="Open The Connection Lab"
-              className={`group hidden items-center gap-2 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-wider transition-all duration-150 active:scale-[0.97] lg:inline-flex ${
+              aria-current={active === "Let's Talk" ? "page" : undefined}
+              className={`group hidden items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium transition-all duration-150 active:scale-[0.97] lg:inline-flex ${
                 active === "Let's Talk"
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border/80 bg-card/80 text-foreground hover:border-primary/60 hover:text-primary"
+                  ? "bg-primary text-primary-foreground shadow-sm"
+                  : "bg-foreground text-background hover:bg-primary hover:text-primary-foreground"
               }`}
             >
-              <span className="relative flex h-2 w-2 items-center justify-center" aria-hidden>
-                <span
-                  className={`animate-pulse-ring absolute inset-0 rounded-full ${
-                    active === "Let's Talk" ? "bg-white" : "bg-primary"
-                  }`}
-                />
-                <span
-                  className={`relative h-1.5 w-1.5 rounded-full ${
-                    active === "Let's Talk" ? "bg-white" : "bg-primary"
-                  }`}
-                />
-              </span>
-              <span>Connection Lab</span>
+              <span>Let's Talk</span>
               <span className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
                 ↗
               </span>
@@ -520,6 +507,13 @@ export function SiteShell({ children }: { children: ReactNode }) {
                   </div>
                 ))}
               </nav>
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className={`mt-10 text-lg transition-colors ${active === "Let's Talk" ? "font-medium text-primary" : ""}`}
+              >
+                Let's Talk ↗
+              </Link>
             </motion.div>
           )}
         </AnimatePresence>

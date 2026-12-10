@@ -22,7 +22,6 @@ import {
   SplitText,
 } from "@/components/motion";
 import { ProjectVisual } from "@/components/project-visual";
-import { StrangerThingsExperience } from "@/components/stranger-things/StrangerThingsExperience";
 import { Button } from "@/components/ui/button";
 import { projects, portfolioMeta, type TechGroupName } from "@/lib/content";
 
@@ -407,21 +406,6 @@ function ProjectPage() {
             </div>
           </aside>
         </div>
-
-        {p.slug === "stranger-things" && (
-          <div className="mt-20">
-            <div className="mb-4 flex items-center justify-between gap-4">
-              <Eyebrow>Interactive Figma-to-Code Prototype</Eyebrow>
-              <Link
-                to="/stranger-things"
-                className="font-mono text-xs uppercase text-primary hover:underline"
-              >
-                Open fullscreen ↗
-              </Link>
-            </div>
-            <StrangerThingsExperience embedded />
-          </div>
-        )}
       </section>
 
       <nav
